@@ -1,121 +1,1336 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inicio · Informática Aplicada · UTH</title>
-<meta name="description" content="Sitio web de Informática Aplicada, III Parcial: E-Commerce, Sistemas de información en negocios globales y Aspectos éticos y sociales. Universidad Tecnológica de Honduras.">
-<link rel="stylesheet" href="css/estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informática Aplicada (IAE-0602) - III Parcial | UTH</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            uth: {
+              darkGreen: '#00562b',
+              green: '#006837',
+              emerald: '#16a34a',
+              brightGreen: '#22c55e',
+              gold: '#c59b27',
+              brightGold: '#eab308',
+              slateBg: '#f4f6f8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Control de vistas de las 5 páginas */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: viewFadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Estado activo de navegación */
+    .page-nav-btn.active {
+      background-color: #006837;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 104, 55, 0.25);
+    }
+
+    /* Patrón sutil de fondo institucional */
+    .grid-pattern-uth {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(0, 104, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 104, 55, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Barra de desplazamiento sutil */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #006837;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-uth-slateBg text-slate-800 font-sans antialiased flex flex-col min-h-screen">
 
-<header class="cabecera">
-  <div class="contenedor">
-    <a class="marca" href="index.html"><img src="img/logo-uth.png" alt="Logo UTH"><span>Informática Aplicada<small>UTH · III Parcial</small></span></a>
-    <button class="btn-menu" id="btnMenu" aria-label="Abrir menú">☰ Menú</button>
-    <nav>
-      <ul class="menu" id="menu">
-        <li><a class="activo" href="index.html">Inicio</a></li>
-        <li><a href="modulo7.html">Módulo VII</a></li>
-        <li><a href="modulo8.html">Módulo VIII</a></li>
-        <li><a href="modulo9.html">Módulo IX</a></li>
-        <li><a href="actividades.html">Actividades</a></li>
-        <li><a href="bibliografia.html">Bibliografía</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+  <!-- =====================================================================
+       ENCABEZADO Y NAVEGACIÓN PRINCIPAL (5 PÁGINAS)
+  ====================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Marca Académica -->
+        <button onclick="switchPage('inicio')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-uth-green to-uth-darkGreen text-white flex items-center justify-center font-display font-extrabold text-sm tracking-tight shadow-md border border-uth-brightGold/50 group-hover:scale-105 transition-transform">
+            UTH
+          </div>
+          <div>
+            <span class="block font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">
+              Informática Aplicada
+            </span>
+            <span class="block text-xs font-semibold text-uth-green">
+              IAE-0602 • III Parcial
+            </span>
+          </div>
+        </button>
 
-<section class="heroe">
-  <div class="contenedor">
-    <div class="logo-caja">
-      <img src="img/logo-uth.png" alt="Logo de la UTH: Tu Universidad Hondureño">
+        <!-- Menú Escritorio (5 Páginas Exactas) -->
+        <nav class="hidden xl:flex items-center gap-1.5" aria-label="Navegación de 5 páginas">
+          <button onclick="switchPage('inicio')" id="btn-inicio" class="page-nav-btn active px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-uth-green transition-all flex items-center gap-2">
+            <i class="fa-solid fa-house text-xs"></i>
+            <span>Inicio</span>
+          </button>
+          <button onclick="switchPage('modulo7')" id="btn-modulo7" class="page-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-uth-green transition-all flex items-center gap-2">
+            <i class="fa-solid fa-cart-shopping text-xs"></i>
+            <span>Módulo VII: E-Commerce</span>
+          </button>
+          <button onclick="switchPage('modulo8')" id="btn-modulo8" class="page-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-uth-green transition-all flex items-center gap-2">
+            <i class="fa-solid fa-globe text-xs"></i>
+            <span>Módulo VIII: Negocios Globales</span>
+          </button>
+          <button onclick="switchPage('modulo9')" id="btn-modulo9" class="page-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-uth-green transition-all flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced text-xs"></i>
+            <span>Módulo IX: Ética y Sociedad</span>
+          </button>
+          <button onclick="switchPage('actividades')" id="btn-actividades" class="page-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-uth-green transition-all flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-list text-xs"></i>
+            <span>Actividades y Foros</span>
+          </button>
+        </nav>
+
+        <!-- Botón Móvil / Tablet -->
+        <button onclick="toggleDrawer()" id="drawer-toggle-btn" class="xl:hidden p-3 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-uth-green" aria-label="Abrir menú de navegación">
+          <i id="drawer-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
     </div>
-    <div>
-      <h1>Informática Aplicada</h1>
-      <p class="sub">Universidad Tecnológica de Honduras · Contenido del III Parcial (Módulos VII, VIII y IX)</p>
-      <div class="ficha">
-        <dl>
-          <dt>Nombre:</dt><dd>Leslie Johana De Jesús García</dd>
-          <dt>Número de cuenta:</dt><dd>202510010380</dd>
-          <dt>Nombre de la clase:</dt><dd>Informática Aplicada</dd>
-        </dl>
+
+    <!-- Menú Desplegable Móvil / Tablet -->
+    <div id="mobile-drawer" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-lg">
+      <button onclick="switchPage('inicio')" id="mbtn-inicio" class="page-nav-btn active w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-3">
+        <i class="fa-solid fa-house w-5 text-center"></i>
+        <span>1. Inicio</span>
+      </button>
+      <button onclick="switchPage('modulo7')" id="mbtn-modulo7" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-3">
+        <i class="fa-solid fa-cart-shopping w-5 text-center"></i>
+        <span>2. Módulo VII: E-Commerce</span>
+      </button>
+      <button onclick="switchPage('modulo8')" id="mbtn-modulo8" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-3">
+        <i class="fa-solid fa-globe w-5 text-center"></i>
+        <span>3. Módulo VIII: Negocios Globales</span>
+      </button>
+      <button onclick="switchPage('modulo9')" id="mbtn-modulo9" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-3">
+        <i class="fa-solid fa-scale-balanced w-5 text-center"></i>
+        <span>4. Módulo IX: Ética y Sociedad</span>
+      </button>
+      <button onclick="switchPage('actividades')" id="mbtn-actividades" class="page-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 flex items-center gap-3">
+        <i class="fa-solid fa-clipboard-list w-5 text-center"></i>
+        <span>5. Actividades y Foros</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cinta de Estado Académico -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-uth-gold/40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-uth-brightGreen"></span>
+        <span id="current-page-indicator" class="font-medium text-white">Página 1 de 5 • Inicio (Portada UTH)</span>
+      </div>
+      <div class="text-slate-300">
+        Estudiante: <strong class="text-amber-300">Leslie Johana De Jesús García</strong> • Cuenta: <strong class="text-white font-mono">202510010380</strong>
       </div>
     </div>
   </div>
-</section>
 
-<main>
-  <div class="contenedor">
-    <h2>Bienvenido(a)</h2>
-    <p>Este sitio reúne, de forma ordenada, lo estudiado en el <strong>III Parcial</strong> de la asignatura <strong>Informática Aplicada (IAE-0602)</strong>. La asignatura busca que el estudiante use las herramientas informáticas para resolver los problemas que enfrentará en su profesión, analice las necesidades que se le plantean y tome decisiones adecuadas.</p>
+  <!-- =====================================================================
+       CONTENEDOR PRINCIPAL DE LAS 5 PÁGINAS
+  ====================================================================== -->
+  <main class="flex-grow">
 
-    <div class="destacado">
-      <strong class="t">Objetivo general de la asignatura</strong>
-      Identificar los principales componentes de las redes de telecomunicaciones y las tecnologías de red clave, mediante el trabajo en laboratorio, para lograr una mayor comprensión.
+    <!-- ===================================================================
+         PÁGINA 1: INICIO
+    ==================================================================== -->
+    <section id="page-inicio" class="page-view active">
+      <div class="grid-pattern-uth border-b border-slate-200 py-10 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Logotipo Oficial UTH en SVG -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200/90 max-w-sm w-full relative overflow-hidden">
+                <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-uth-green via-uth-brightGold to-uth-green"></div>
+
+                <svg viewBox="0 0 380 315" class="w-full h-auto mx-auto" role="img" aria-label="Logotipo de la Universidad Tecnológica de Honduras UTH">
+                  <defs>
+                    <linearGradient id="svgGreenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#34c759"/>
+                      <stop offset="55%" stop-color="#00853e"/>
+                      <stop offset="100%" stop-color="#004923"/>
+                    </linearGradient>
+                    <linearGradient id="svgGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f8dc75"/>
+                      <stop offset="50%" stop-color="#d4af37"/>
+                      <stop offset="100%" stop-color="#9e7606"/>
+                    </linearGradient>
+                    <filter id="svgOvalShadow" x="-10%" y="-10%" width="120%" height="125%">
+                      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.15"/>
+                    </filter>
+                  </defs>
+
+                  <!-- Óvalo Central -->
+                  <ellipse cx="190" cy="116" rx="168" ry="102" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" filter="url(#svgOvalShadow)"/>
+
+                  <!-- Corona de Laureles Izquierda -->
+                  <g fill="url(#svgGoldGrad)" stroke="#966e05" stroke-width="0.6">
+                    <path d="M196 198 C125 190, 62 150, 56 88 C53 60, 68 35, 92 24" fill="none" stroke="#c59b27" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="172" cy="195" rx="11" ry="4.5" transform="rotate(-12 172 195)"/>
+                    <ellipse cx="152" cy="187" rx="11" ry="4.5" transform="rotate(-24 152 187)"/>
+                    <ellipse cx="132" cy="176" rx="11" ry="4.5" transform="rotate(-35 132 176)"/>
+                    <ellipse cx="112" cy="162" rx="11" ry="4.5" transform="rotate(-46 112 162)"/>
+                    <ellipse cx="94" cy="145" rx="11" ry="4.5" transform="rotate(-58 94 145)"/>
+                    <ellipse cx="78" cy="125" rx="11" ry="4.5" transform="rotate(-70 78 125)"/>
+                    <ellipse cx="67" cy="103" rx="11" ry="4.5" transform="rotate(-82 67 103)"/>
+                    <ellipse cx="63" cy="80" rx="11" ry="4.5" transform="rotate(-98 63 80)"/>
+                    <ellipse cx="68" cy="58" rx="10.5" ry="4.2" transform="rotate(-118 68 58)"/>
+                    <ellipse cx="81" cy="39" rx="10" ry="4" transform="rotate(-140 81 39)"/>
+                    <ellipse cx="97" cy="25" rx="9.5" ry="3.8" transform="rotate(-160 97 25)"/>
+                    <ellipse cx="163" cy="184" rx="9.5" ry="3.8" transform="rotate(-42 163 184)"/>
+                    <ellipse cx="143" cy="173" rx="9.5" ry="3.8" transform="rotate(-52 143 173)"/>
+                    <ellipse cx="124" cy="159" rx="9.5" ry="3.8" transform="rotate(-64 124 159)"/>
+                    <ellipse cx="107" cy="142" rx="9.5" ry="3.8" transform="rotate(-76 107 142)"/>
+                    <ellipse cx="93" cy="122" rx="9.5" ry="3.8" transform="rotate(-88 93 122)"/>
+                    <ellipse cx="84" cy="100" rx="9.5" ry="3.8" transform="rotate(-102 84 100)"/>
+                    <ellipse cx="81" cy="78" rx="9.5" ry="3.8" transform="rotate(-118 81 78)"/>
+                    <ellipse cx="86" cy="57" rx="9" ry="3.6" transform="rotate(-138 86 57)"/>
+                  </g>
+
+                  <!-- Corona de Laureles Derecha -->
+                  <g fill="url(#svgGoldGrad)" stroke="#966e05" stroke-width="0.6" transform="translate(380,0) scale(-1,1)">
+                    <path d="M196 198 C125 190, 62 150, 56 88 C53 60, 68 35, 92 24" fill="none" stroke="#c59b27" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="172" cy="195" rx="11" ry="4.5" transform="rotate(-12 172 195)"/>
+                    <ellipse cx="152" cy="187" rx="11" ry="4.5" transform="rotate(-24 152 187)"/>
+                    <ellipse cx="132" cy="176" rx="11" ry="4.5" transform="rotate(-35 132 176)"/>
+                    <ellipse cx="112" cy="162" rx="11" ry="4.5" transform="rotate(-46 112 162)"/>
+                    <ellipse cx="94" cy="145" rx="11" ry="4.5" transform="rotate(-58 94 145)"/>
+                    <ellipse cx="78" cy="125" rx="11" ry="4.5" transform="rotate(-70 78 125)"/>
+                    <ellipse cx="67" cy="103" rx="11" ry="4.5" transform="rotate(-82 67 103)"/>
+                    <ellipse cx="63" cy="80" rx="11" ry="4.5" transform="rotate(-98 63 80)"/>
+                    <ellipse cx="68" cy="58" rx="10.5" ry="4.2" transform="rotate(-118 68 58)"/>
+                    <ellipse cx="81" cy="39" rx="10" ry="4" transform="rotate(-140 81 39)"/>
+                    <ellipse cx="97" cy="25" rx="9.5" ry="3.8" transform="rotate(-160 97 25)"/>
+                    <ellipse cx="163" cy="184" rx="9.5" ry="3.8" transform="rotate(-42 163 184)"/>
+                    <ellipse cx="143" cy="173" rx="9.5" ry="3.8" transform="rotate(-52 143 173)"/>
+                    <ellipse cx="124" cy="159" rx="9.5" ry="3.8" transform="rotate(-64 124 159)"/>
+                    <ellipse cx="107" cy="142" rx="9.5" ry="3.8" transform="rotate(-76 107 142)"/>
+                    <ellipse cx="93" cy="122" rx="9.5" ry="3.8" transform="rotate(-88 93 122)"/>
+                    <ellipse cx="84" cy="100" rx="9.5" ry="3.8" transform="rotate(-102 84 100)"/>
+                    <ellipse cx="81" cy="78" rx="9.5" ry="3.8" transform="rotate(-118 81 78)"/>
+                    <ellipse cx="86" cy="57" rx="9" ry="3.6" transform="rotate(-138 86 57)"/>
+                  </g>
+
+                  <!-- Efecto Multicapa 3D Siglas UTH -->
+                  <g transform="translate(8, -9)" fill="#111827">
+                    <path d="M92 84 h22 v42 c0 10 6 15 16 15 s16 -5 16 -15 V84 h22 v43 c0 22 -15 34 -38 34 s-38 -12 -38 -34 Z"/>
+                    <path d="M174 84 h68 v18 h-23 v57 h-22 v-57 h-23 Z"/>
+                    <path d="M248 84 h22 v28 h26 V84 h22 v75 h-22 v-29 h-26 v29 h-22 Z"/>
+                  </g>
+                  <g transform="translate(5.5, -6)" fill="#ffffff">
+                    <path d="M92 84 h22 v42 c0 10 6 15 16 15 s16 -5 16 -15 V84 h22 v43 c0 22 -15 34 -38 34 s-38 -12 -38 -34 Z"/>
+                    <path d="M174 84 h68 v18 h-23 v57 h-22 v-57 h-23 Z"/>
+                    <path d="M248 84 h22 v28 h26 V84 h22 v75 h-22 v-29 h-26 v29 h-22 Z"/>
+                  </g>
+                  <g transform="translate(3, -3)" fill="#111827">
+                    <path d="M92 84 h22 v42 c0 10 6 15 16 15 s16 -5 16 -15 V84 h22 v43 c0 22 -15 34 -38 34 s-38 -12 -38 -34 Z"/>
+                    <path d="M174 84 h68 v18 h-23 v57 h-22 v-57 h-23 Z"/>
+                    <path d="M248 84 h22 v28 h26 V84 h22 v75 h-22 v-29 h-26 v29 h-22 Z"/>
+                  </g>
+                  <g fill="url(#svgGreenGrad)" stroke="#ffffff" stroke-width="1">
+                    <path d="M92 84 h22 v42 c0 10 6 15 16 15 s16 -5 16 -15 V84 h22 v43 c0 22 -15 34 -38 34 s-38 -12 -38 -34 Z"/>
+                    <path d="M174 84 h68 v18 h-23 v57 h-22 v-57 h-23 Z"/>
+                    <path d="M248 84 h22 v28 h26 V84 h22 v75 h-22 v-29 h-26 v29 h-22 Z"/>
+                  </g>
+
+                  <!-- Lema Institucional en Verde -->
+                  <text x="190" y="244" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="18" fill="#16a34a" letter-spacing="0.4">TU UNIVERSIDAD HONDUREÑO</text>
+                  <text x="190" y="263" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="10.2" fill="#006837" letter-spacing="1.2">UNIVERSIDAD TECNOLÓGICA DE HONDURAS</text>
+
+                  <!-- Líneas y Cinco Estrellas Doradas -->
+                  <line x1="55" y1="286" x2="128" y2="286" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="252" y1="286" x2="325" y2="286" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"/>
+                  <g fill="url(#svgGoldGrad)">
+                    <polygon points="145,277 147.5,283 154,283.5 149,287.5 150.5,294 145,290.5 139.5,294 141,287.5 136,283.5 142.5,283"/>
+                    <polygon points="167.5,277 170,283 176.5,283.5 171.5,287.5 173,294 167.5,290.5 162,294 163.5,287.5 158.5,283.5 165,283"/>
+                    <polygon points="190,277 192.5,283 199,283.5 194,287.5 195.5,294 190,290.5 184.5,294 186,287.5 181,283.5 187.5,283"/>
+                    <polygon points="212.5,277 215,283 221.5,283.5 216.5,287.5 218,294 212.5,290.5 207,294 208.5,287.5 203.5,283.5 210,283"/>
+                    <polygon points="235,277 237.5,283 244,283.5 239,287.5 240.5,294 235,290.5 229.5,294 231,287.5 226,283.5 232.5,283"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Datos del Estudiante y Presentación -->
+            <div class="lg:col-span-7 space-y-6">
+              <div>
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-uth-green/10 text-uth-green text-xs font-bold uppercase tracking-wider mb-3">
+                  <i class="fa-solid fa-university"></i> Universidad Tecnológica de Honduras • III Parcial
+                </span>
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                  Informática Aplicada
+                  <span class="block text-uth-green text-2xl sm:text-3xl mt-1">Código: IAE-0602</span>
+                </h1>
+                <p class="mt-3 text-slate-600 text-base leading-relaxed">
+                  Sitio web educativo interactivo dedicado a los contenidos del <strong>III Parcial</strong>: Comercio Electrónico (Módulo VII), Sistemas de Información en Negocios Globales Contemporáneos (Módulo VIII) y Aspectos Éticos y Sociales en los Sistemas de Información (Módulo IX).
+                </p>
+              </div>
+
+              <!-- Tarjeta de Datos de la Estudiante -->
+              <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 border-uth-green">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+                  <h2 class="font-display font-bold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-id-card text-uth-green"></i> Identificación Académica del Estudiante
+                  </h2>
+                  <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                    III PARCIAL
+                  </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <span class="block text-xs font-semibold text-slate-400 uppercase">Nombre</span>
+                    <span class="block font-display font-bold text-slate-900 text-base mt-0.5">Leslie Johana De Jesús García</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <span class="block text-xs font-semibold text-slate-400 uppercase">Número de cuenta</span>
+                    <span class="block font-mono font-bold text-uth-green text-base mt-0.5">202510010380</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <span class="block text-xs font-semibold text-slate-400 uppercase">Asignatura</span>
+                    <span class="block font-bold text-slate-900 mt-0.5">Informática Aplicada (IAE-0602)</span>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <span class="block text-xs font-semibold text-slate-400 uppercase">Periodo Evaluado</span>
+                    <span class="block font-bold text-slate-900 mt-0.5">III Parcial (Módulos VII, VIII y IX)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Acceso a las Páginas -->
+              <div class="flex flex-wrap gap-3">
+                <button onclick="switchPage('modulo7')" class="px-5 py-3 rounded-xl bg-uth-green hover:bg-uth-darkGreen text-white font-semibold text-sm shadow-md transition-all flex items-center gap-2">
+                  <span>Ir al Módulo VII: E-Commerce</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button onclick="switchPage('actividades')" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm transition-all flex items-center gap-2">
+                  <i class="fa-solid fa-check-double text-uth-gold"></i>
+                  <span>Actividades, Foros y Autoevaluación</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Información General de la Asignatura y Resumen del III Parcial -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+
+        <!-- Ficha General de la Asignatura -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-uth-green">Programa Académico UTH</span>
+              <h2 class="font-display text-2xl font-bold text-slate-900 mt-0.5">Información General de la Asignatura</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-uth-green border border-emerald-200 text-xs font-bold">
+                UV: 3
+              </span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold">
+                Requisito: IIE-0601 Introducción a la informática
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5 flex items-center gap-2">
+                <i class="fa-solid fa-file-lines text-uth-green"></i> Descripción de la asignatura
+              </h3>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Esta asignatura pretende conseguir que el estudiante utilice las herramientas informáticas para resolver los problemas a los que se enfrentará en el desempeño de su profesión, analizar las necesidades que se le plantean y tomar decisiones adecuadas.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <h3 class="font-bold text-uth-green text-base mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-bullseye"></i> Objetivo general
+              </h3>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                Identificar los principales componentes de las redes de telecomunicaciones y las tecnologías de red clave, mediante el desarrollo de trabajo en laboratorio para una mayor comprensión.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-uth-gold"></i> Objetivos específicos
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+                  Comprender los procedimientos algorítmicos en el manejo de programas informáticos orientados a áreas específicas de formación profesional.
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+                  Demostrar procesos de seguridad informática y sistemas empresariales y su aplicación en el sector público.
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+                  Operar programas de Microsoft Access, Microsoft Excel y técnicas inteligentes en el manejo y realización de cálculos contables y financieros.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen de los Módulos del III Parcial -->
+        <div>
+          <h2 class="font-display text-2xl font-bold text-slate-900 mb-5">Resumen del III Parcial</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-uth-green font-bold text-xs mb-3">MÓDULO VII</span>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">E-Commerce</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                  Comercio y negocios electrónicos, convergencia de las TIC, categorías B2C, B2B, C2C y B2G, procesos de negocios, arquitectura tecnológica, medición y criptomonedas/blockchain.
+                </p>
+              </div>
+              <button onclick="switchPage('modulo7')" class="w-full py-2.5 px-4 rounded-xl bg-uth-green hover:bg-uth-darkGreen text-white text-sm font-semibold transition-colors">
+                Abrir Módulo VII
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs mb-3">MÓDULO VIII</span>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Sistemas de Información en Negocios Globales</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                  Transformación de negocios tradicionales a digitales, 6 objetivos estratégicos, datos vs. información, activos complementarios, disciplinas sociotécnicas, nube, SaaS y movilidad 24/7.
+                </p>
+              </div>
+              <button onclick="switchPage('modulo8')" class="w-full py-2.5 px-4 rounded-xl bg-uth-green hover:bg-uth-darkGreen text-white text-sm font-semibold transition-colors">
+                Abrir Módulo VIII
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-uth-green font-bold text-xs mb-3">MÓDULO IX</span>
+                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Aspectos Éticos y Sociales en los Sistemas de Información</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                  Ética vs. moral, modelo de efecto de onda, 5 dimensiones morales, tendencias tecnológicas, análisis ético en 5 pasos, 6 principios éticos, privacidad, seguridad y propiedad intelectual.
+                </p>
+              </div>
+              <button onclick="switchPage('modulo9')" class="w-full py-2.5 px-4 rounded-xl bg-uth-green hover:bg-uth-darkGreen text-white text-sm font-semibold transition-colors">
+                Abrir Módulo IX
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
+         PÁGINA 2: MÓDULO VII - E-COMMERCE
+    ==================================================================== -->
+    <section id="page-modulo7" class="page-view">
+      <div class="bg-gradient-to-r from-uth-darkGreen via-uth-green to-emerald-800 text-white py-10 sm:py-12 border-b-4 border-uth-brightGold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+            Página 2 de 5 • III Parcial
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Módulo VII: E-Commerce</h1>
+          <p class="mt-2 text-emerald-100 max-w-3xl text-sm sm:text-base">
+            Introducción al comercio electrónico, convergencia de las TIC, categorías de negocio, procesos empresariales, arquitectura tecnológica, medición y criptomonedas.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+
+        <!-- Introducción, TIC y Convergencia -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-uth-green flex items-center justify-center text-sm font-extrabold">1</span>
+            Introducción, TIC y Convergencia Tecnológica
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            El <strong>e-commerce (comercio electrónico)</strong> es un sistema de compra y venta de productos (físicos o digitales) y servicios realizado exclusivamente a través de Internet mediante plataformas en línea que gestionan los cobros y pagos electrónicamente. Abarca marketing <em>online</em>, orden de compra, método de pago, logística de entrega y soporte postventa.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-2">Convergencia de las TIC y Globalización</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                El comercio electrónico nace de la unión de la <strong>convergencia tecnológica</strong> (integración de informática, telecomunicaciones y contenidos digitales con Internet y la WWW como paradigma) y la <strong>globalización de los mercados</strong>. Las TIC permiten comunicación interactiva, esquemas organizacionales más horizontales y reducción de costos de transacción.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <h3 class="font-bold text-uth-green mb-2">Comercio y Negocios Electrónicos (E-Business)</h3>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Mientras el comercio electrónico enfatiza las transacciones de compra-venta en la red, los <strong>negocios electrónicos</strong> comprenden la transformación de los procesos empresariales esenciales mediante tecnologías de Internet, incluyendo compras, planeación, contratación y coordinación interna.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categorías del Comercio Electrónico (Interactivo) -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-emerald-100 text-uth-green flex items-center justify-center text-sm font-extrabold">2</span>
+              Categorías del Comercio Electrónico
+            </h2>
+            <p class="text-slate-600 text-sm mt-1">Haz clic en cada categoría para revisar su funcionamiento:</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setM7Tab('b2c')" id="m7-tab-b2c" class="m7-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-uth-green text-white transition-all">B2C</button>
+            <button onclick="setM7Tab('b2b')" id="m7-tab-b2b" class="m7-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">B2B</button>
+            <button onclick="setM7Tab('c2c')" id="m7-tab-c2c" class="m7-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">C2C</button>
+            <button onclick="setM7Tab('b2g')" id="m7-tab-b2g" class="m7-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">B2G</button>
+          </div>
+
+          <div id="m7-tab-panel" class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200">
+            <h3 class="font-display font-bold text-lg text-slate-900">Negocio a Consumidor (B2C — Business to Consumer)</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Compras realizadas por consumidores finales directamente a empresas a través de sitios web o plataformas digitales. Incluye productos físicos, servicios en línea y productos digitales (software, música, noticias, cursos).
+            </p>
+          </div>
+        </div>
+
+        <!-- Procesos de Negocios y Flujo de Cumplimiento de Pedidos -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-uth-green flex items-center justify-center text-sm font-extrabold">3</span>
+            Procesos de Negocios y Flujo de Cumplimiento de Pedidos
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Los procesos de negocios son conjuntos de actividades coordinadas mediante flujos de material, información y conocimiento. Los sistemas de información automatizan pasos manuales, permiten tareas simultáneas y agilizan la coordinación entre áreas funcionales (<em>Manufactura y Producción, Ventas y Marketing, Finanzas y Contabilidad, Recursos Humanos</em>).
+          </p>
+
+          <!-- Flujo Paso a Paso -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-xl bg-emerald-50/60 border border-emerald-200">
+              <span class="text-xs font-bold text-uth-green uppercase">Etapa 1 • Ventas</span>
+              <h3 class="font-bold text-slate-900 text-base mt-1">Generación del Pedido</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                El departamento de ventas recibe la orden del cliente y la transmite; posteriormente recibe notificación de envío para brindar soporte y garantías.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200">
+              <span class="text-xs font-bold text-amber-800 uppercase">Etapa 2 • Contabilidad</span>
+              <h3 class="font-bold text-slate-900 text-base mt-1">Verificación de Crédito y Factura</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Valida el crédito o pago inmediato del cliente, aprueba la operación y genera la factura o recibo correspondiente.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold text-slate-700 uppercase">Etapa 3 • Manufactura y Producción</span>
+              <h3 class="font-bold text-slate-900 text-base mt-1">Ensamble y Envío</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Extrae el artículo del inventario o lo ensambla y coordina el despacho físico mediante operadores logísticos (como UPS o FedEx).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arquitectura Tecnológica, Medición y Criptomonedas -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-uth-green flex items-center justify-center text-sm font-extrabold">4</span>
+            Arquitectura Tecnológica, Medición y Criptomonedas / Blockchain
+          </h2>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900 text-white">
+              <span class="text-amber-300 text-xs font-bold">ARQUITECTURA IBM</span>
+              <h3 class="font-bold text-sm mt-1">Servidor WWW</h3>
+              <p class="text-xs text-slate-300 mt-1">Gestiona la interfaz web y la comunicación con los navegadores de los clientes.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 text-white">
+              <span class="text-amber-300 text-xs font-bold">ARQUITECTURA IBM</span>
+              <h3 class="font-bold text-sm mt-1">Servidor de Aplicaciones</h3>
+              <p class="text-xs text-slate-300 mt-1">Ejecuta las aplicaciones de negocio, lógica de catálogo y gestión de pedidos.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 text-white">
+              <span class="text-amber-300 text-xs font-bold">ARQUITECTURA IBM</span>
+              <h3 class="font-bold text-sm mt-1">Servidor de Transacciones</h3>
+              <p class="text-xs text-slate-300 mt-1">Asegura y procesa las transacciones financieras y de intercambio de datos.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900 text-white">
+              <span class="text-amber-300 text-xs font-bold">ARQUITECTURA IBM</span>
+              <h3 class="font-bold text-sm mt-1">Servidor de BD</h3>
+              <p class="text-xs text-slate-300 mt-1">Almacena y administra bases de datos de clientes, inventarios y operaciones.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-2">Medición del Comercio Electrónico</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Su medición es compleja (OCDE, Fraumeni) debido a la falta de desgloses por canal de ventas, la subestimación de compras transfronterizas, los retos de valorar bienes intangibles y servicios gratuitos, y el avance de estrategias omnicanales. La UNCTAD mide la disposición B2C en 144 países.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200">
+              <h3 class="font-bold text-amber-900 mb-2">Criptomonedas y Blockchain</h3>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Las criptomonedas emplean criptografía fuerte y tecnología <strong>blockchain</strong> (libro de registro inmutable y descentralizado) para reducir tarifas transaccionales, verificar transferencias y descentralizar la confianza en el comercio electrónico.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navegación entre Páginas -->
+        <div class="flex justify-between items-center pt-4 border-t border-slate-200">
+          <button onclick="switchPage('inicio')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Anterior: Inicio</span>
+          </button>
+          <button onclick="switchPage('modulo8')" class="px-5 py-2.5 rounded-xl bg-uth-green hover:bg-uth-darkGreen text-white font-semibold text-sm shadow-md flex items-center gap-2">
+            <span>Siguiente: Módulo VIII</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
+         PÁGINA 3: MÓDULO VIII - NEGOCIOS GLOBALES
+    ==================================================================== -->
+    <section id="page-modulo8" class="page-view">
+      <div class="bg-gradient-to-r from-slate-900 via-uth-green to-emerald-800 text-white py-10 sm:py-12 border-b-4 border-uth-brightGold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+            Página 3 de 5 • III Parcial
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Módulo VIII: Sistemas de Información en Negocios Globales</h1>
+          <p class="mt-2 text-emerald-100 max-w-3xl text-sm sm:text-base">
+            Transformación digital de los negocios, seis objetivos estratégicos, datos vs. información, activos complementarios, disciplinas sociotécnicas y empresa digital 24/7.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+
+        <!-- Transformación Tradicional a Digital y 6 Objetivos Estratégicos -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-900 flex items-center justify-center text-sm font-extrabold">1</span>
+            Transformación de Negocios y Seis Objetivos Estratégicos
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Los negocios están evolucionando de modelos tradicionales a digitales mediante Internet, dispositivos móviles, redes sociales corporativas y computación en la nube, rompiendo barreras físicas y operando en mercados globales. Las empresas invierten en sistemas de información para alcanzar <strong>seis objetivos estratégicos</strong>:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold text-uth-green">OBJETIVO 1</span>
+              <h3 class="font-bold text-slate-900 text-base mt-0.5">Excelencia Operacional</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Mayor eficiencia y productividad operativa para elevar la rentabilidad (ej. Walmart).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold text-uth-green">OBJETIVO 2</span>
+              <h3 class="font-bold text-slate-900 text-base mt-0.5">Nuevos Productos, Servicios y Modelos</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Creación de ofertas y modelos de negocio innovadores para generar riqueza (ej. Apple).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold text-uth-green">OBJETIVO 3</span>
+              <h3 class="font-bold text-slate-900 text-base mt-0.5">Intimidad con Clientes y Proveedores</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Mejor servicio y fidelización de clientes, junto con mayor integración y menores costos con proveedores.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold text-amber-800">OBJETIVO 4</span>
+              <h3 class="font-bold text-slate-900 text-base mt-0.5">Toma de Decisiones Mejorada</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Datos oportunos y en tiempo real que reducen la incertidumbre gerencial (ej. Verizon).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold text-amber-800">OBJETIVO 5</span>
+              <h3 class="font-bold text-slate-900 text-base mt-0.5">Ventaja Competitiva</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Superar a los competidores en desempeño, costos, calidad y respuesta en tiempo real.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-bold text-amber-800">OBJETIVO 6</span>
+              <h3 class="font-bold text-slate-900 text-base mt-0.5">Sobrevivencia</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Adopción indispensable de TI para subsistir ante cambios industriales y exigencias del entorno.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Datos vs. Información y Activos Complementarios -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+            <h2 class="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-900 flex items-center justify-center text-sm font-extrabold">2</span>
+              Datos vs. Información
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Los <strong>datos</strong> son flujos de hechos o elementos en bruto que representan eventos y transacciones organizacionales (como cantidades de una factura o mediciones). La <strong>información</strong> son datos modelados, analizados y transformados en una forma significativa y útil que reduce la incertidumbre y apoya la toma de decisiones y la acción.
+            </p>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-slate-700">
+              <strong>Dimensiones de los SI:</strong> Organización, Administración y Tecnologías de la Información.
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+            <h2 class="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-900 flex items-center justify-center text-sm font-extrabold">3</span>
+              Activos Complementarios
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Recursos indispensables para obtener valor real de las inversiones tecnológicas:
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <li><strong class="text-uth-green">Organizacionales:</strong> Cultura de apoyo, modelo de negocios adecuado, procesos eficientes, autoridad descentralizada y equipo sólido de SI.</li>
+              <li><strong class="text-amber-800">Gerenciales:</strong> Respaldo de la alta gerencia al cambio, incentivos a la innovación, colaboración y capacitación.</li>
+              <li><strong class="text-slate-900">Sociales:</strong> Infraestructura de telecomunicaciones e Internet, educación en TI, leyes, estándares y mercados estables.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Disciplinas, Sistemas Sociotécnicos y Empresa Digital Emergente 24/7 -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-900 flex items-center justify-center text-sm font-extrabold">4</span>
+            Disciplinas, Sistemas Sociotécnicos y Empresa Digital Emergente (24/7)
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1.5">Metodología Técnica</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Incluye <strong>Informática</strong> (cómputo, almacenamiento y acceso a datos), <strong>Ciencia de la Administración</strong> (modelos de decisión y gestión) e <strong>Investigación de Operaciones</strong> (optimización matemática).
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1.5">Metodología del Comportamiento</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Incluye <strong>Sociología</strong> (dinámica grupal y organizacional), <strong>Psicología</strong> (percepción y decisión humana) y <strong>Economía</strong> (costos, control y mercados digitales). El enfoque de <strong>sistemas sociotécnicos</strong> optimiza conjuntamente lo social y lo técnico.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+            <h3 class="font-bold text-uth-green text-base">Empresa Digital Emergente, Nube, SaaS y Movilidad</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              En la empresa digital, las relaciones con clientes, proveedores y empleados están mediadas digitalmente, con <strong>desplazamiento en tiempo</strong> (operación continua <strong>24/7</strong>) y <strong>desplazamiento en espacio</strong> (trabajo global distribuido y teletrabajo), impulsados por la <strong>computación en la nube</strong>, el <strong>software como servicio (SaaS)</strong> y la <strong>plataforma digital móvil</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Navegación entre Páginas -->
+        <div class="flex justify-between items-center pt-4 border-t border-slate-200">
+          <button onclick="switchPage('modulo7')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Anterior: Módulo VII</span>
+          </button>
+          <button onclick="switchPage('modulo9')" class="px-5 py-2.5 rounded-xl bg-uth-green hover:bg-uth-darkGreen text-white font-semibold text-sm shadow-md flex items-center gap-2">
+            <span>Siguiente: Módulo IX</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
+         PÁGINA 4: MÓDULO IX - ÉTICA Y SOCIEDAD
+    ==================================================================== -->
+    <section id="page-modulo9" class="page-view">
+      <div class="bg-gradient-to-r from-uth-green via-emerald-800 to-slate-900 text-white py-10 sm:py-12 border-b-4 border-uth-brightGold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+            Página 4 de 5 • III Parcial
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Módulo IX: Aspectos Éticos y Sociales en los Sistemas de Información</h1>
+          <p class="mt-2 text-emerald-100 max-w-3xl text-sm sm:text-base">
+            Ética y moral, cinco dimensiones morales, tendencias tecnológicas, toma de decisiones éticas, privacidad, seguridad y propiedad intelectual.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+
+        <!-- Ética vs. Moral, Actuar Ético y Modelo de Dimensiones Morales -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-uth-green flex items-center justify-center text-sm font-extrabold">1</span>
+            Ética vs. Moral, Actuar Ético y Cinco Dimensiones Morales
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            La <strong>ética</strong> (del griego <em>éthos</em>, costumbre o modo de vida según Zubiri) es una ciencia práctica y normativa que fundamenta principios universales sobre la bondad o maldad de los actos humanos autónomos; la <strong>moral</strong> (del latín <em>mos</em>) tiende a ser particular y variable según las reglas y costumbres de cada sociedad o época. El <strong>actuar ético</strong> exige criterio autónomo y responsabilidad en el diseño y uso de sistemas de información.
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            El modelo de aspectos éticos, sociales y políticos muestra cómo la tecnología produce un <strong>efecto de onda</strong> en los niveles <strong>individual</strong>, <strong>social</strong> y <strong>político</strong> a través de <strong>cinco dimensiones morales</strong>:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="p-4 rounded-xl bg-slate-50 border-t-4 border-uth-green border border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm">1. Derechos y Obligaciones de Información</h3>
+              <p class="text-xs text-slate-600 mt-1">Derechos de individuos y organizaciones sobre su información y qué pueden proteger.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border-t-4 border-uth-gold border border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm">2. Derechos y Obligaciones de Propiedad</h3>
+              <p class="text-xs text-slate-600 mt-1">Protección de la propiedad intelectual en entornos digitales fáciles de copiar y distribuir.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border-t-4 border-uth-green border border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm">3. Rendición de Cuentas y Control</h3>
+              <p class="text-xs text-slate-600 mt-1">Determinar quién es responsable y rinde cuentas por daños a información o derechos.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border-t-4 border-uth-gold border border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm">4. Calidad del Sistema</h3>
+              <p class="text-xs text-slate-600 mt-1">Estándares de calidad de datos y sistemas para proteger a las personas y la sociedad.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border-t-4 border-uth-green border border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm">5. Calidad de Vida</h3>
+              <p class="text-xs text-slate-600 mt-1">Valores e instituciones a preservar en una sociedad basada en información y conocimiento.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tendencias Clave, Conceptos Jurídico-Éticos, Análisis en 5 Pasos y 6 Principios -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-uth-green flex items-center justify-center text-sm font-extrabold">2</span>
+            Tendencias Tecnológicas, Fundamentos, Análisis en 5 Pasos y 6 Principios
+          </h2>
+
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-sm text-slate-700 leading-relaxed">
+            <strong>Cuatro tendencias tecnológicas clave:</strong> (1) El poder de cómputo se duplica cada 18 meses (mayor dependencia y vulnerabilidad); (2) Los costos de almacenamiento caen con rapidez (bases de datos masivas); (3) Avances en el análisis de datos (perfiles detallados de comportamiento); y (4) Avances en las redes (copia y acceso remoto sencillo).
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-uth-green mb-1">Responsabilidad</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Aceptar los costos, deberes y obligaciones potenciales por las decisiones que se toman.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-amber-800 mb-1">Rendición de Cuentas</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Mecanismos sociales e institucionales para identificar quién tomó una acción y quién está a cargo.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1">Responsabilidad Legal y Debido Proceso</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Leyes para recuperar daños bajo normas conocidas y con derecho a apelación ante autoridades superiores.</p>
+            </div>
+          </div>
+
+          <!-- Análisis Ético en 5 Pasos -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-base mb-3">Análisis Ético en 5 Pasos</h3>
+            <ol class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs sm:text-sm text-slate-700">
+              <li class="p-3 rounded-xl bg-white border border-slate-200"><strong>1.</strong> Identificar y describir los hechos con claridad.</li>
+              <li class="p-3 rounded-xl bg-white border border-slate-200"><strong>2.</strong> Definir el conflicto/dilema e identificar valores superiores.</li>
+              <li class="p-3 rounded-xl bg-white border border-slate-200"><strong>3.</strong> Identificar a los participantes y lo que quieren.</li>
+              <li class="p-3 rounded-xl bg-white border border-slate-200"><strong>4.</strong> Identificar las opciones razonables disponibles.</li>
+              <li class="p-3 rounded-xl bg-white border border-slate-200"><strong>5.</strong> Evaluar consecuencias potenciales a través del tiempo.</li>
+            </ol>
+          </div>
+
+          <!-- 6 Principios Éticos Candidatos -->
+          <div>
+            <h3 class="font-bold text-slate-900 text-base mb-3">Seis Principios Éticos Candidatos</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                <strong class="text-uth-green block">1. La Regla Dorada:</strong> Hacer a los demás lo que quisiera que le hicieran a usted.
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                <strong class="text-uth-green block">2. Imperativo Categórico de Kant:</strong> Si una acción no es correcta para todos, no es correcta para nadie.
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                <strong class="text-uth-green block">3. Regla del Cambio de Descartes:</strong> Si no puede repetirse sin daño a largo plazo (cuerda resbalosa), no debe tomarse.
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                <strong class="text-amber-800 block">4. Principio Utilitarista:</strong> Tomar la acción que obtenga el valor más alto o mayor beneficio.
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                <strong class="text-amber-800 block">5. Aversión al Riesgo:</strong> Tomar la acción que produzca el menor daño o costo potencial de falla.
+              </div>
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                <strong class="text-amber-800 block">6. "No hay comida gratis":</strong> Suponer que los objetos tangibles e intangibles pertenecen a alguien y merecen compensación.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dilemas Reales, Privacidad, Seguridad Financiera y Propiedad Intelectual -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <h2 class="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-uth-green flex items-center justify-center text-sm font-extrabold">3</span>
+            Dilemas Reales, Privacidad, Seguridad Financiera y Propiedad Intelectual
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            En la práctica surgen dilemas como la automatización que reduce plantillas laborales frente al bienestar de los empleados, o el monitoreo del uso de Internet en el trabajo frente a la privacidad. Proteger la <strong>privacidad</strong> (derecho a no ser molestados ni vigilados indebidamente) requiere personas, procesos y tecnología: encriptación, NIDS, firewalls, análisis de vulnerabilidades, pruebas de intrusión, SIEM, DLP y, en el <strong>sector financiero</strong>, cadenas de bloques (<em>blockchain</em>) para registros inmutables y descentralizados.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1">Secretos Comerciales</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Fórmulas, patrones, compilaciones de datos o software único con fin comercial fuera del dominio público; protegidos mediante contratos de no divulgación.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1">Derechos de Autor (Copyright)</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Protegen contra la copia durante la vida del autor más <strong>70 años</strong> (o <strong>95 años</strong> para corporaciones). Protegen la manifestación, no la idea subyacente.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="font-bold text-slate-900 mb-1">Patentes</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Conceden un monopolio exclusivo de <strong>20 años</strong> sobre las ideas de una invención que cumpla originalidad, novedad e invención.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navegación entre Páginas -->
+        <div class="flex justify-between items-center pt-4 border-t border-slate-200">
+          <button onclick="switchPage('modulo8')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Anterior: Módulo VIII</span>
+          </button>
+          <button onclick="switchPage('actividades')" class="px-5 py-2.5 rounded-xl bg-uth-green hover:bg-uth-darkGreen text-white font-semibold text-sm shadow-md flex items-center gap-2">
+            <span>Siguiente: Actividades y Foros</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
+         PÁGINA 5: ACTIVIDADES Y FOROS
+    ==================================================================== -->
+    <section id="page-actividades" class="page-view">
+      <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-uth-green text-white py-10 sm:py-12 border-b-4 border-uth-brightGold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+            Página 5 de 5 • III Parcial
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Actividades y Foros</h1>
+          <p class="mt-2 text-slate-200 max-w-3xl text-sm sm:text-base">
+            Respuestas a foros y actividades de los Módulos VII, VIII y IX, autoevaluación interactiva con puntuación y bibliografía del III Parcial.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+
+        <!-- Autoevaluación Interactiva con Puntuación -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-uth-green">Evaluación Interactiva</span>
+              <h2 class="font-display text-2xl font-bold text-slate-900 mt-0.5">Autoevaluación del III Parcial</h2>
+              <p class="text-sm text-slate-600 mt-1">Selecciona una opción por pregunta para recibir retroalimentación inmediata y calcular tu puntuación.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-uth-green font-bold text-sm">
+                Puntuación: <span id="eval-score">0</span> / <span id="eval-total">6</span>
+              </div>
+              <button onclick="resetEvalQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <div id="eval-questions-list" class="space-y-5"></div>
+
+          <div id="eval-result-box" class="hidden mt-6 p-5 rounded-2xl bg-gradient-to-r from-uth-green to-uth-darkGreen text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display font-bold text-lg">Resultado de la Autoevaluación</h3>
+              <p id="eval-result-text" class="text-sm text-emerald-100 mt-0.5"></p>
+            </div>
+            <div class="text-center bg-white/15 px-5 py-2.5 rounded-xl">
+              <span class="block text-xs uppercase font-bold text-amber-300">Porcentaje</span>
+              <span id="eval-result-pct" class="font-display text-2xl font-extrabold">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Respuestas Completas a Foros y Actividades de Aprendizaje -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Foros y Actividades de Aprendizaje</span>
+            <h2 class="font-display text-2xl font-bold text-slate-900 mt-0.5">Respuestas de los Módulos VII, VIII y IX</h2>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Módulo VII -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-100 text-uth-green text-xs font-bold">MÓDULO VII • E-COMMERCE</span>
+              <h3 class="font-bold text-slate-900 text-base">Foro y Actividades: Funcionamiento, Impacto Social, Procesos, Pagos y Tendencias</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                El comercio electrónico opera mediante plataformas en línea que conectan compradores, vendedores y sistemas de pago las 24 horas, impulsado por la convergencia de las TIC y la globalización. Transforma los procesos de negocio (ventas, contabilidad, manufactura y logística), amplía el alcance comercial y fortalece el mercadeo digital, aunque enfrenta retos de infraestructura, confianza y medición. Entre sus formas de pago destacan tarjetas de crédito/débito, PayPal, pago vía operador, pago móvil, financiación a plazos, transferencias bancarias, contra reembolso y criptomonedas sobre blockchain.
+              </p>
+            </div>
+
+            <!-- Módulo VIII -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold">MÓDULO VIII • NEGOCIOS GLOBALES</span>
+              <h3 class="font-bold text-slate-900 text-base">Foro y Actividad: Rol Estratégico, Globalización y Activos Complementarios</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Los sistemas de información transforman los negocios al permitir operaciones globales 24/7, colaboración remota, nube, SaaS y movilidad, apoyando los seis objetivos estratégicos y convirtiendo datos en información útil para decidir. Los <strong>activos complementarios</strong> (organizacionales, gerenciales y sociales) son esenciales porque aseguran que la inversión tecnológica se traduzca en valor real mediante procesos alineados, liderazgo y capacitación. Asimismo, las metodologías contemporáneas combinan enfoques técnicos y del comportamiento bajo una perspectiva sociotécnica.
+              </p>
+            </div>
+
+            <!-- Módulo IX -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-100 text-uth-green text-xs font-bold">MÓDULO IX • ÉTICA Y SOCIEDAD</span>
+              <h3 class="font-bold text-slate-900 text-base">Foro y Actividades: Aspectos Éticos, Privacidad, Propiedad Intelectual y Vida Cotidiana</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Los sistemas de información generan dilemas éticos, sociales y políticos en torno a privacidad, propiedad intelectual, rendición de cuentas, calidad del sistema y calidad de vida. Para decidir éticamente se aplican el análisis en cinco pasos y principios como la regla dorada, el imperativo categórico de Kant, la regla del cambio de Descartes, el utilitarismo, la aversión al riesgo y la regla de que no hay comida gratis. La privacidad y la propiedad intelectual enfrentan retos ante el bajo costo de almacenamiento, el análisis de datos, las cookies y la facilidad de copia en redes, exigiendo medidas de seguridad y respeto legal. En la vida cotidiana, estos sistemas agilizan la comunicación, el estudio y el comercio, pero requieren uso responsable para proteger la privacidad y el bienestar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bibliografía del III Parcial -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+          <h2 class="font-display text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-book text-uth-green"></i> Bibliografía del III Parcial
+          </h2>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+            <li><strong>C. Laudon, K., & P. Laudon, J. (2012).</strong> <em>Sistemas de información gerencial</em>. Pearson.</li>
+            <li><strong>Davies. (2021).</strong> <em>El papel de las criptomonedas en el comercio electrónico</em>. Daviescoin.io.</li>
+            <li><strong>Dueñas Nogueras, J. (2020).</strong> <em>Sistemas de información y base de datos en consumo</em>. ic Editorial.</li>
+            <li><strong>Eserp. (2021).</strong> <em>E-commerce o comercio electrónico</em>. Eserp Business y Law School.</li>
+            <li><strong>Kaba, I. (2016).</strong> <em>Elementos básicos de comercio electrónico</em>. Editorial Universitaria EDUNIV.</li>
+            <li><strong>Lapiedra Alcamí, R., Devece Carañana, C., & Guiral Herrando, J. (2017).</strong> <em>Introducción a la gestión de sistemas de información en la empresa</em>. Universitat Jaume.</li>
+            <li><strong>Martín, P. (2020).</strong> <em>Teletrabajo y comercio electrónico</em>. Aula MENTOR.</li>
+            <li><strong>OCDE. (2019).</strong> <em>Unpacking E-Commerce: Business models, trends and policies</em>. París: OCDE.</li>
+            <li><strong>Pardo Céspedes, L. (2020).</strong> <em>La privacidad en la era digital ¿El fin de la libertad?</em> Leading Digital.</li>
+            <li><strong>Safe, J. (2019).</strong> <em>Los sistemas de información en los negocios globales contemporáneos</em>. Kukulkan System.</li>
+            <li><strong>Schneider, G. P. (2019).</strong> <em>Comercio electrónico</em>. Cengage Learning Editores.</li>
+            <li><strong>Silva Murillo, R. (2015).</strong> <em>Beneficios del comercio electrónico</em>. Cochabamba, Bolivia: Perspectivas.</li>
+            <li><strong>Solano Rodríguez, O. J., & Torres Hernández, Z. (2019).</strong> <em>La ética, aspecto clave en los sistemas de información y la informática</em>. Grupo Editorial Patria.</li>
+            <li><strong>Valero, J. M., & Postigo Palomar, M. (2017).</strong> <em>Relevancia del E-Commerce para la empresa actual</em>. Universidad de Valladolid.</li>
+          </ul>
+        </div>
+
+        <!-- Navegación entre Páginas -->
+        <div class="flex justify-between items-center pt-4 border-t border-slate-200">
+          <button onclick="switchPage('modulo9')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Anterior: Módulo IX</span>
+          </button>
+          <button onclick="switchPage('inicio')" class="px-5 py-2.5 rounded-xl bg-uth-green hover:bg-uth-darkGreen text-white font-semibold text-sm shadow-md flex items-center gap-2">
+            <i class="fa-solid fa-house"></i>
+            <span>Volver a Inicio</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       PIE DE PÁGINA
+  ====================================================================== -->
+  <footer class="bg-slate-900 text-slate-300 border-t-4 border-uth-brightGold mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs sm:text-sm">
+        <div>
+          <strong class="text-white font-display">Universidad Tecnológica de Honduras (UTH)</strong>
+          <span class="block text-slate-400 text-xs mt-0.5">Informática Aplicada (IAE-0602) • III Parcial</span>
+        </div>
+        <div class="text-slate-300">
+          <strong>Leslie Johana De Jesús García</strong> • Cuenta: <span class="font-mono text-amber-300">202510010380</span>
+        </div>
+      </div>
     </div>
+  </footer>
 
-    <h2>¿Qué encontrarás aquí?</h2>
-    <div class="rejilla">
-      <a class="tarjeta enlace" href="modulo7.html">
-        <span class="num">VII</span>
-        <h3>E-Commerce</h3>
-        <p>Comercio electrónico, categorías (B2C, B2B, C2C, B2G), procesos de negocios, tecnologías y su medición.</p>
-        <span class="mas">Ver módulo →</span>
-      </a>
-      <a class="tarjeta enlace" href="modulo8.html">
-        <span class="num">VIII</span>
-        <h3>Sistemas de información en negocios globales</h3>
-        <p>Datos e información, activos complementarios, la empresa digital y los seis objetivos estratégicos.</p>
-        <span class="mas">Ver módulo →</span>
-      </a>
-      <a class="tarjeta enlace" href="modulo9.html">
-        <span class="num">IX</span>
-        <h3>Aspectos éticos y sociales</h3>
-        <p>Ética, cinco dimensiones morales, análisis ético, privacidad y propiedad intelectual.</p>
-        <span class="mas">Ver módulo →</span>
-      </a>
-      <a class="tarjeta enlace" href="actividades.html">
-        <span class="num">✔</span>
-        <h3>Actividades y foros</h3>
-        <p>Actividades de aprendizaje, preguntas de los foros y una autoevaluación interactiva.</p>
-        <span class="mas">Ir a actividades →</span>
-      </a>
-      <a class="tarjeta enlace" href="bibliografia.html">
-        <span class="num">📚</span>
-        <h3>Bibliografía</h3>
-        <p>Fuentes consultadas en los tres módulos del parcial.</p>
-        <span class="mas">Ver fuentes →</span>
-      </a>
-    </div>
+  <!-- =====================================================================
+       SCRIPTS INTERACTIVOS
+  ====================================================================== -->
+  <script>
+    const pageLabels = {
+      inicio: 'Página 1 de 5 • Inicio',
+      modulo7: 'Página 2 de 5 • Módulo VII: E-Commerce',
+      modulo8: 'Página 3 de 5 • Módulo VIII: Negocios Globales',
+      modulo9: 'Página 4 de 5 • Módulo IX: Ética y Sociedad',
+      actividades: 'Página 5 de 5 • Actividades y Foros'
+    };
 
-    <h2>Ruta de la asignatura</h2>
-    <p>El III Parcial corresponde a los últimos tres módulos de aprendizaje del curso:</p>
-    <div class="tabla-caja">
-      <table>
-        <thead><tr><th>Módulo</th><th>Tema</th><th>Parcial</th></tr></thead>
-        <tbody>
-          <tr><td>I</td><td>Base de datos</td><td>I</td></tr>
-          <tr><td>II</td><td>Telecomunicaciones</td><td>I</td></tr>
-          <tr><td>III</td><td>Seguridad informática</td><td>II</td></tr>
-          <tr><td>IV</td><td>Creación de sistemas de información</td><td>II</td></tr>
-          <tr><td>V</td><td>Administración del conocimiento</td><td>II</td></tr>
-          <tr><td>VI</td><td>Toma de decisiones</td><td>II</td></tr>
-          <tr><td><strong>VII</strong></td><td><strong>E-commerce</strong></td><td><strong>III</strong></td></tr>
-          <tr><td><strong>VIII</strong></td><td><strong>Sistemas de información en negocios globales contemporáneos</strong></td><td><strong>III</strong></td></tr>
-          <tr><td><strong>IX</strong></td><td><strong>Aspectos éticos y sociales en los sistemas de información</strong></td><td><strong>III</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="font-size:.9rem;color:var(--gris)">Nota: la columna «Parcial» de los módulos I a VI es solo orientativa; el temario oficial de la asignatura enumera los nueve módulos sin indicar el parcial.</p>
-  </div>
-</main>
+    function switchPage(pageKey) {
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      const targetView = document.getElementById('page-' + pageKey);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
 
-<footer class="pie">
-  <div class="estrellas">★ ★ ★ ★ ★</div>
-  <p><strong>Leslie Johana De Jesús García</strong> · Cuenta 202510010380</p>
-  <p>Informática Aplicada · Universidad Tecnológica de Honduras · Tu Universidad Hondureño</p>
-</footer>
-<script src="js/app.js"></script>
+      document.querySelectorAll('.page-nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const dBtn = document.getElementById('btn-' + pageKey);
+      const mBtn = document.getElementById('mbtn-' + pageKey);
+      if (dBtn) dBtn.classList.add('active');
+      if (mBtn) mBtn.classList.add('active');
+
+      const indicator = document.getElementById('current-page-indicator');
+      if (indicator && pageLabels[pageKey]) {
+        indicator.textContent = pageLabels[pageKey];
+      }
+
+      const drawer = document.getElementById('mobile-drawer');
+      const drawerIcon = document.getElementById('drawer-icon');
+      if (drawer && !drawer.classList.contains('hidden')) {
+        drawer.classList.add('hidden');
+        drawerIcon.classList.remove('fa-xmark');
+        drawerIcon.classList.add('fa-bars');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      const drawerIcon = document.getElementById('drawer-icon');
+      drawer.classList.toggle('hidden');
+      if (drawer.classList.contains('hidden')) {
+        drawerIcon.classList.remove('fa-xmark');
+        drawerIcon.classList.add('fa-bars');
+      } else {
+        drawerIcon.classList.remove('fa-bars');
+        drawerIcon.classList.add('fa-xmark');
+      }
+    }
+
+    // Pestañas del Módulo VII
+    const m7TabsData = {
+      b2c: {
+        title: 'Negocio a Consumidor (B2C — Business to Consumer)',
+        text: 'Compras realizadas por consumidores finales directamente a empresas a través de sitios web o plataformas digitales. Incluye productos físicos, servicios en línea y productos digitales (software, música, noticias, cursos).'
+      },
+      b2b: {
+        title: 'Negocio a Negocio (B2B — Business to Business)',
+        text: 'Transacciones comerciales realizadas entre empresas en la red, como la compra de materias primas o suministros a proveedores mediante adquisición electrónica o intercambio electrónico de datos (EDI).'
+      },
+      c2c: {
+        title: 'Consumidor a Consumidor (C2C — Consumer to Consumer)',
+        text: 'Comercio realizado directamente entre dos consumidores sin intervención directa de una empresa como proveedora, apoyado en portales web o redes sociales.'
+      },
+      b2g: {
+        title: 'Negocio a Gobierno (B2G — Business to Government)',
+        text: 'Optimización de procesos de negociación, licitación y contratación entre empresas y entidades de la administración pública mediante portales especializados.'
+      }
+    };
+
+    function setM7Tab(tabKey) {
+      document.querySelectorAll('.m7-tab').forEach(btn => {
+        btn.classList.remove('bg-uth-green', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const selectedBtn = document.getElementById('m7-tab-' + tabKey);
+      if (selectedBtn) {
+        selectedBtn.classList.remove('bg-slate-100', 'text-slate-700');
+        selectedBtn.classList.add('bg-uth-green', 'text-white');
+      }
+      const panel = document.getElementById('m7-tab-panel');
+      const info = m7TabsData[tabKey];
+      if (panel && info) {
+        panel.innerHTML = `
+          <h3 class="font-display font-bold text-lg text-slate-900">${info.title}</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">${info.text}</p>
+        `;
+      }
+    }
+
+    // Autoevaluación Interactiva (6 preguntas: 2 por módulo)
+    const evalQuestions = [
+      {
+        tag: 'Módulo VII',
+        q: '1. ¿Qué categoría de comercio electrónico optimiza los procesos de negociación entre empresas y organismos de la administración pública?',
+        options: ['B2C', 'C2C', 'B2G', 'Solo ventas minoristas'],
+        correct: 2,
+        feedback: 'B2G (Business to Government) corresponde a la relación comercial y de compras entre empresas y el gobierno.'
+      },
+      {
+        tag: 'Módulo VII',
+        q: '2. ¿Qué característica define a la tecnología blockchain en las transacciones electrónicas?',
+        options: [
+          'Es un libro de registro inmutable y descentralizado',
+          'Funciona únicamente sin conexión a Internet',
+          'Sustituye las bases de datos de catálogo por hojas sueltas',
+          'Solo aplica a productos físicos'
+        ],
+        correct: 0,
+        feedback: 'Blockchain funciona como un libro de registro inmutable y descentralizado que aporta seguridad y confianza.'
+      },
+      {
+        tag: 'Módulo VIII',
+        q: '3. ¿Qué son los activos complementarios en los sistemas de información?',
+        options: [
+          'Únicamente cables y servidores de respaldo',
+          'Recursos organizacionales, gerenciales y sociales necesarios para derivar valor real de la inversión en TI',
+          'Programas que reemplazan a la gerencia',
+          'Datos sin procesar almacenados en discos'
+        ],
+        correct: 1,
+        feedback: 'Los activos complementarios (organizacionales, gerenciales y sociales) maximizan el rendimiento de las inversiones en TI.'
+      },
+      {
+        tag: 'Módulo VIII',
+        q: '4. En una empresa digital emergente, ¿qué significa el desplazamiento en tiempo?',
+        options: [
+          'Operar de manera continua 24/7 en lugar de horarios restringidos',
+          'Trabajar solo en oficinas físicas locales',
+          'Reducir la disponibilidad de información a una vez al mes',
+          'Eliminar el comercio en línea'
+        ],
+        correct: 0,
+        feedback: 'El desplazamiento en tiempo implica realizar negocios de forma continua las 24 horas del día, los 7 días de la semana.'
+      },
+      {
+        tag: 'Módulo IX',
+        q: '5. ¿Cuál de las siguientes NO es una de las cinco dimensiones morales de la era de la información?',
+        options: [
+          'Derechos y obligaciones de información',
+          'Calidad del sistema',
+          'Calidad de vida',
+          'Velocidad del reloj del procesador'
+        ],
+        correct: 3,
+        feedback: 'Las cinco dimensiones morales son: derechos y obligaciones de información, derechos y obligaciones de propiedad, rendición de cuentas y control, calidad del sistema y calidad de vida.'
+      },
+      {
+        tag: 'Módulo IX',
+        q: '6. ¿Cuál es el plazo de protección de una patente sobre las ideas de una invención?',
+        options: ['5 años', '20 años', '70 años tras la muerte del autor', '95 años'],
+        correct: 1,
+        feedback: 'Una patente otorga un monopolio exclusivo sobre las ideas de una invención durante 20 años.'
+      }
+    ];
+
+    let evalAnswers = new Array(evalQuestions.length).fill(null);
+
+    function renderEvalQuiz() {
+      const list = document.getElementById('eval-questions-list');
+      document.getElementById('eval-total').textContent = evalQuestions.length;
+      list.innerHTML = evalQuestions.map((item, qIdx) => `
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-uth-green/10 text-uth-green text-xs font-bold mb-2">${item.tag}</span>
+          <p class="font-bold text-slate-900 text-sm sm:text-base mb-3">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.options.map((opt, oIdx) => `
+              <button
+                onclick="chooseEvalOption(${qIdx}, ${oIdx})"
+                id="eval-q${qIdx}-o${oIdx}"
+                class="text-left p-3 rounded-xl border border-slate-300 bg-white hover:border-uth-green text-xs sm:text-sm font-medium text-slate-700 transition-all"
+              >
+                <strong class="mr-1.5">${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="eval-fb-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm"></div>
+        </div>
+      `).join('');
+    }
+
+    function chooseEvalOption(qIdx, oIdx) {
+      if (evalAnswers[qIdx] !== null) return;
+      evalAnswers[qIdx] = oIdx;
+
+      const item = evalQuestions[qIdx];
+      const isRight = oIdx === item.correct;
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`eval-q${qIdx}-o${idx}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:border-uth-green');
+        if (idx === item.correct) {
+          btn.classList.remove('bg-white', 'border-slate-300');
+          btn.classList.add('bg-emerald-100', 'border-uth-green', 'text-emerald-950', 'font-bold');
+        } else if (idx === oIdx && !isRight) {
+          btn.classList.remove('bg-white', 'border-slate-300');
+          btn.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      const fb = document.getElementById(`eval-fb-${qIdx}`);
+      fb.classList.remove('hidden');
+      if (isRight) {
+        fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+        fb.innerHTML = `<i class="fa-solid fa-circle-check text-uth-green mr-1"></i> <strong>Correcto:</strong> ${item.feedback}`;
+      } else {
+        fb.classList.add('bg-red-50', 'text-red-900', 'border', 'border-red-200');
+        fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-600 mr-1"></i> <strong>Incorrecto:</strong> ${item.feedback}`;
+      }
+
+      const currentScore = evalAnswers.reduce((sum, ans, idx) => sum + (ans === evalQuestions[idx].correct ? 1 : 0), 0);
+      document.getElementById('eval-score').textContent = currentScore;
+
+      if (!evalAnswers.includes(null)) {
+        const pct = Math.round((currentScore / evalQuestions.length) * 100);
+        const box = document.getElementById('eval-result-box');
+        box.classList.remove('hidden');
+        document.getElementById('eval-result-pct').textContent = `${pct}%`;
+        document.getElementById('eval-result-text').textContent =
+          `Obtuviste ${currentScore} de ${evalQuestions.length} respuestas correctas en la autoevaluación del III Parcial.`;
+      }
+    }
+
+    function resetEvalQuiz() {
+      evalAnswers = new Array(evalQuestions.length).fill(null);
+      document.getElementById('eval-score').textContent = '0';
+      document.getElementById('eval-result-box').classList.add('hidden');
+      renderEvalQuiz();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderEvalQuiz();
+    });
+  </script>
 </body>
 </html>
